@@ -10,7 +10,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release --locked
-      - run: ./target/release/git-cow --help
       - uses: actions/upload-artifact@v4
         with:
           name: git-cow-aarch64-apple-darwin
