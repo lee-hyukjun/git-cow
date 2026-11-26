@@ -14,3 +14,18 @@ jobs:
         with:
           name: git-cow-aarch64-apple-darwin
           path: target/release/git-cow
+
+  cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - uses: mlugg/setup-zig@v2
+      - run: cargo install cargo-zigbuild --locked
+      - run: cargo zigbuild --release --locked --target aarch64-apple-darwin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: git-cow-aarch64-apple-darwin-cross
+          path: target/aarch64-apple-darwin/release/git-cow
